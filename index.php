@@ -69,7 +69,7 @@ $FacebookLive = new GetFacebookLiveStream([
 
       <div class="field inline-block is-grouped column is-6 is-offset-3">
         <p class="control is-expanded">
-          <input class="input inline is-large" type="text" name="stream" placeholder="Paste an FB page url" value="<?= @$_GET['stream'] ?>">
+          <input class="input inline is-large" type="text" name="stream" placeholder="Paste an FB page url" value="<?= htmlspecialchars($_GET['stream'] ?? '', ENT_QUOTES, 'UTF-8') ?>">
         </p>
         <p class="control">
           <input class="button inline is-large" type="submit" value="Get Stream">
