@@ -10,6 +10,6 @@
     ],
     "require": {
         "facebook/graph-sdk": "^5.5",
-        "phpFastCache/phpFastCache": "^5.0"
+        "phpfastcache/phpfastcache": "^6.1.5"
     }
 }
