@@ -92,7 +92,7 @@ class GetFacebookLiveStream
 			$path_exploded = explode( "/", $this->facebookPageUrlData['path'] );
 
 			// Set id as first part of url path
-			$this->pageID = $path_exploded[1];
+			$this->pageID = rawurldecode( $path_exploded[1] );
 
 		} else {
 			$this->pageID = $this->facebookPage;
@@ -103,7 +103,8 @@ class GetFacebookLiveStream
 			"fields" => "live_status,description,picture,from,created_time,permalink_url,format",
 		);
 		$this->getQuery = http_build_query($this->queryData); // transform array of data in url query
-		$this->liveStreamsRequestPath = '/' . $this->pageID . '/videos?' . $this->getQuery;
+		// Encode the page ID so visitor input cannot change the path or query of the request
+		$this->liveStreamsRequestPath = '/' . rawurlencode( $this->pageID ) . '/videos?' . $this->getQuery;
 		$this->liveStreamResponse = $this->getFacebookRequest( $this->liveStreamsRequestPath );
 
 		$this->liveStreams = array();
@@ -222,11 +223,11 @@ class GetFacebookLiveStream
 		  $response = $this->fb->get( $path )->getGraphEdge();
 		} catch(Facebook\Exceptions\FacebookResponseException $e) {
 		  // When Graph returns an error
-		  echo 'Graph returned an error: ' . $e->getMessage();
+		  echo 'Graph returned an error: ' . escapeHtml( $e->getMessage() );
 		  exit;
 		} catch(Facebook\Exceptions\FacebookSDKException $e) {
 		  // When validation fails or other local issues
-		  echo 'Facebook SDK returned an error: ' . $e->getMessage();
+		  echo 'Facebook SDK returned an error: ' . escapeHtml( $e->getMessage() );
 		  exit;
 		}
 
@@ -244,7 +245,8 @@ class GetFacebookLiveStream
 
 		$is_flushing = isFlushing();
 
-		$key = filter_var( $path, FILTER_SANITIZE_STRING );
+		// Hashed because phpfastcache 6 rejects keys containing characters such as "/"
+		$key = md5( $path );
 
 		$CachedString = $InstanceCache->getItem("fb_request_" . $key);
 

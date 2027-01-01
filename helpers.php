@@ -9,15 +9,22 @@
 */
 
 
+function escapeHtml( $value ) {
+
+	return htmlspecialchars( (string) $value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8' );
+
+}
+
+
 function debug( $thing ) {
 
 	ob_start();
 
-	?><pre class="notification is-dark"><?php var_dump($thing); ?></pre><?php
+	var_dump($thing);
 
 	$output = ob_get_clean();
 
-	echo $output;
+	echo '<pre class="notification is-dark">' . escapeHtml( $output ) . '</pre>';
 
 }
 

@@ -5,7 +5,7 @@ require_once __DIR__ . '/helpers.php';
 require_once __DIR__ . '/config.php';
 require_once __DIR__ . '/GetFacebookLiveStream.php';
 
-if( isset( $_GET['stream'] ) ){
+if( isset( $_GET['stream'] ) && is_string( $_GET['stream'] ) ){
   $fb_page = $_GET['stream'];
 } else {
   $fb_page = FB_PAGE;
@@ -69,7 +69,7 @@ $FacebookLive = new GetFacebookLiveStream([
 
       <div class="field inline-block is-grouped column is-6 is-offset-3">
         <p class="control is-expanded">
-          <input class="input inline is-large" type="text" name="stream" placeholder="Paste an FB page url" value="<?= htmlspecialchars($_GET['stream'] ?? '', ENT_QUOTES, 'UTF-8') ?>">
+          <input class="input inline is-large" type="text" name="stream" placeholder="Paste an FB page url" value="<?= escapeHtml( isset( $_GET['stream'] ) && is_string( $_GET['stream'] ) ? $_GET['stream'] : '' ) ?>">
         </p>
         <p class="control">
           <input class="button inline is-large" type="submit" value="Get Stream">
@@ -116,7 +116,7 @@ $FacebookLive = new GetFacebookLiveStream([
 
       <div class="media">
          <div class="content">
-           <strong>Embed URL</strong> <a href="<?= $FacebookLive->getEmbedAddress() ?>" target="_blank" class="button is-small">View</a>
+           <strong>Embed URL</strong> <a href="<?= escapeHtml( $FacebookLive->getEmbedAddress() ) ?>" target="_blank" class="button is-small">View</a>
            <br><br>
            <?= debug( $FacebookLive->getEmbedAddress() ); ?>
          </div>
@@ -124,7 +124,7 @@ $FacebookLive = new GetFacebookLiveStream([
 
       <div class="media">
          <div class="content">
-           <strong>Video URL</strong> <a href="<?= $FacebookLive->loaded_video_url ?>" target="_blank" class="button is-small">View</a>
+           <strong>Video URL</strong> <a href="<?= escapeHtml( $FacebookLive->loaded_video_url ) ?>" target="_blank" class="button is-small">View</a>
            <br><br>
            <?= debug( $FacebookLive->loaded_video_url ); ?>
          </div>
@@ -132,7 +132,7 @@ $FacebookLive = new GetFacebookLiveStream([
 
       <div class="media">
          <div class="content">
-           <strong>Thumb URL</strong> <a href="<?= $FacebookLive->loaded_video_thumb_default ?>" target="_blank" class="button is-small">View</a>
+           <strong>Thumb URL</strong> <a href="<?= escapeHtml( $FacebookLive->loaded_video_thumb_default ) ?>" target="_blank" class="button is-small">View</a>
            <br><br>
            <?= debug( $FacebookLive->loaded_video_thumb_default ); ?>
          </div>
